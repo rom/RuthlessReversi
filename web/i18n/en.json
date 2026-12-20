@@ -295,7 +295,8 @@
    "• Hints and undo are limited in the campaign: undo only on Super easy, Easy and Normal."
   ],
   "controlsIntro": [
-   "Click or tap a square to place a disc. With the keyboard or a gamepad, move the cursor and press Place. All keys can be changed under Settings → Controls."
+   "Click or tap a square to place a disc. With the keyboard or a gamepad, move the cursor and press Place. All keys can be changed under Settings → Controls.",
+   "Language: press a flag in the top-right corner of the title screen, or choose it under Settings → General."
   ],
   "gamepad": [
    "Gamepad: D-pad or left stick moves the cursor, A places, B opens the menu or goes back, X shows a hint, Y switches 2D/3D, LB undoes, RB changes the 3D camera, Start pauses, Select opens help."

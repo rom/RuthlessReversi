@@ -2,7 +2,8 @@
 // match, top 10, settings, help, pause, results), the flow between them, the
 // campaign progress and the demo mode.
 
-import { t, pick, setLanguage, getLanguage, fmt, apply as applyI18n } from './i18n.js';
+import { t, pick, setLanguage, getLanguage, fmt, apply as applyI18n, LANGUAGES } from './i18n.js';
+import { languagePicker } from './ui/flags.js';
 import {
   settings, setSetting, saveSettings, profile, saveProfile, resetProfile, resetSettings,
   ACTIONS, DEFAULT_KEYS, THEMES, DISC_SKINS, ANIM_SPEEDS, keyLabel,
@@ -258,10 +259,10 @@ export class App {
       h('nav.title-menu', items),
       h('div.title-foot',
         h('span.rankline', `${t(rankTitleKey(rank.rank))} · ${t('ui.experience')} ${rank.rank} · ${fmt.num(profile.xp)} XP`),
-        segmented([{ value: 'en', label: 'EN' }, { value: 'sv', label: 'SV' }], getLanguage(), async (l) => {
-          setSetting('lang', l); await setLanguage(l); this.showTitle();
-        }, 'lang'),
-        h('span.version', 'v' + this.version)));
+        h('span.version', 'v' + this.version)),
+      languagePicker(LANGUAGES, getLanguage(), async (l) => {
+        setSetting('lang', l); await setLanguage(l); this.showTitle();
+      }, { label: t('settings.language'), cls: 'corner' }));
     this.openScreen('title', el, { back: () => {} });
     this.resetIdle();
   }
@@ -875,14 +876,22 @@ export class App {
     const content = h('div.set-content');
     const tabs = ['general', 'display', 'sound', 'controls', 'data'];
     let current = 'general';
+    let panel = null;
 
     const render = () => {
+      if (panel) { // the language may have changed
+        panel.setAttribute('aria-label', t('menu.settings'));
+        panel.querySelector('.panel-head h2').textContent = t('menu.settings');
+        const close = panel.querySelector('.panel-head .close');
+        close.title = t('ui.back'); close.setAttribute('aria-label', t('ui.back'));
+      }
       tabsEl.replaceChildren(...tabs.map((tb) => h('button.tab', { type: 'button', class: tb === current ? 'on' : '', on: { click: () => { audio.sfx('click'); current = tb; render(); } } }, t('settings.' + tb))));
       content.replaceChildren(...this.settingsTab(current, row, render));
     };
     render();
     const back = fromTitle ? () => this.showTitle() : null;
-    this.openScreen('settings', this.panel(t('menu.settings'), [tabsEl, content], { wide: true }), { overlay: overlay || !fromTitle, back });
+    panel = this.panel(t('menu.settings'), [tabsEl, content], { wide: true });
+    this.openScreen('settings', panel, { overlay: overlay || !fromTitle, back });
   }
 
   settingsTab(tab, row, rerender) {
@@ -890,9 +899,9 @@ export class App {
     if (tab === 'general') {
       const name = h('input.text', { type: 'text', maxlength: this.maxName, value: settings.playerName, placeholder: t('ui.namePh'), on: { change: (e) => setSetting('playerName', e.target.value.trim().slice(0, this.maxName)) } });
       return [
-        row(t('settings.language'), segmented([{ value: 'en', label: 'English' }, { value: 'sv', label: 'Svenska' }], settings.lang, async (l) => {
+        row(t('settings.language'), languagePicker(LANGUAGES, settings.lang, async (l) => {
           setSetting('lang', l); await setLanguage(l); rerender(); this.updateHud(); if (this.match) this.buildHud();
-        })),
+        }, { names: true, label: t('settings.language') })),
         row(t('ui.yourName'), name),
         row(t('settings.defaultDifficulty'), segmented(DIFFICULTIES.map((d) => ({ value: d, label: t('difficulty.' + d) })), settings.difficulty, set('difficulty'), 'wrap')),
         row(t('settings.banter'), toggle(settings.banter, set('banter')), t('settings.banterHint')),
