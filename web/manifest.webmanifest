@@ -1,0 +1,11 @@
+{
+  "name": "Ruthless Reversi",
+  "short_name": "Reversi",
+  "description": "Othello with attitude: forty levels, twenty rivals, eight venues, 2D and 3D.",
+  "start_url": "/",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#0b0d10",
+  "theme_color": "#0b0d10",
+  "icons": [{ "src": "img/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

@@ -1,0 +1,33 @@
+## <summary>Ruthless Reversi game server.</summary>
+
+########################################
+## <summary>
+##	Read the Ruthless Reversi configuration.
+## </summary>
+## <param name="domain">
+##	<summary>Domain allowed access.</summary>
+## </param>
+#
+interface(`reversi_read_config',`
+	gen_require(`
+		type reversi_etc_t;
+	')
+	read_files_pattern($1, reversi_etc_t, reversi_etc_t)
+')
+
+########################################
+## <summary>
+##	Write ACME challenge files into the Ruthless Reversi webroot
+##	(for certbot/lego in webroot mode).
+## </summary>
+## <param name="domain">
+##	<summary>Domain allowed access.</summary>
+## </param>
+#
+interface(`reversi_manage_acme',`
+	gen_require(`
+		type reversi_acme_t;
+	')
+	manage_files_pattern($1, reversi_acme_t, reversi_acme_t)
+	manage_dirs_pattern($1, reversi_acme_t, reversi_acme_t)
+')

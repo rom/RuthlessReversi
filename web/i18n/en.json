@@ -1,0 +1,324 @@
+{
+ "title": {
+  "tagline": "Othello with attitude. No mercy, no draws you can live with."
+ },
+ "menu": {
+  "continue": "Continue campaign",
+  "newCampaign": "New campaign",
+  "quick": "Quick match",
+  "hotseat": "Two players",
+  "demo": "Demo",
+  "top10": "Top 10",
+  "settings": "Settings",
+  "help": "Help",
+  "exitArcade": "Exit to arcade"
+ },
+ "ui": {
+  "level": "Level",
+  "experience": "Experience",
+  "back": "Back",
+  "muted": "Sound off",
+  "unmuted": "Sound on",
+  "no3d": "3D is not available on this device; showing 2D.",
+  "notInArcade": "Not running inside the arcade launcher.",
+  "namePh": "Your name",
+  "defaultName": "Player",
+  "yourName": "Your name",
+  "difficulty": "Difficulty",
+  "player": "Player",
+  "score": "Score",
+  "chips": "Chips",
+  "title": "Title screen",
+  "no": "No",
+  "yes": "Yes",
+  "variant": "Variant",
+  "players": "Players",
+  "player1": "Player 1",
+  "player2": "Player 2",
+  "opponent": "Opponent",
+  "yourColor": "Your colour",
+  "black": "Black",
+  "white": "White",
+  "random": "Random",
+  "venue": "Venue",
+  "you": "You",
+  "start": "Start",
+  "loading": "Loading…",
+  "name": "Name",
+  "off": "Off",
+  "reset": "Reset"
+ },
+ "difficulty": {
+  "super_easy": "Super easy",
+  "easy": "Easy",
+  "normal": "Normal",
+  "hard": "Hard",
+  "super_hard": "Super hard",
+  "insane": "Insane"
+ },
+ "difficultyDesc": {
+  "super_easy": "Your rivals blunder happily. Five hints and undo per level.",
+  "easy": "Friendly rivals who think one move ahead.",
+  "normal": "A fair fight that gets sharper level by level.",
+  "hard": "They read several moves ahead and love corners. Two hints.",
+  "super_hard": "Tournament strength. One hint, no undo.",
+  "insane": "Deep search and perfect endgames. Truly ruthless. Score ×3."
+ },
+ "campaign": {
+  "overwrite": "Starting a new campaign ends the one in progress.",
+  "start": "Begin",
+  "title": "The Ruthless Road",
+  "megaboss": "the Ruthless Queen",
+  "champion": "champion match",
+  "play": "Play",
+  "retire": "Retire",
+  "retireConfirm": "Retire from this campaign? Your score is submitted to the top 10 and the run ends.",
+  "completed": "You beat all forty rivals, including Madame Noir herself. The tower is yours.",
+  "over": "Your run ended at level {level}.",
+  "championTitle": "Ruthless Champion!"
+ },
+ "variant": {
+  "classic": "Classic Othello",
+  "reversi": "Original Reversi",
+  "anti": "Anti-Reversi",
+  "mini": "Mini 6×6",
+  "grand": "Grand 10×10",
+  "octagon": "Octagon",
+  "blackhole": "Black Holes",
+  "blitz": "Blitz"
+ },
+ "variantDesc": {
+  "classic": "The tournament game: 8×8, crossed start, black moves first, most discs wins.",
+  "reversi": "The 1883 original: the first four discs are placed freely on the centre squares.",
+  "anti": "Misère: the player with the FEWEST discs wins. Corners are poison.",
+  "mini": "A fast, sharp game on a 6×6 board.",
+  "grand": "A long strategic battle on a 10×10 board.",
+  "octagon": "The corners are cut off: new corners appear and old instincts fail.",
+  "blackhole": "Two symmetric black holes swallow squares and break lines.",
+  "blitz": "Classic rules, two minutes on each player's clock. Run out of time and you lose."
+ },
+ "variantLong": {
+  "classic": "Black and white each start with two discs placed diagonally in the centre. Empty squares are given to the winner at the end (the tournament rule), so a win can look larger than the board count.",
+  "reversi": "Before any disc is flipped, the players take turns placing one disc each on the four centre squares, so the opening can be diagonal or parallel. Then normal Reversi rules apply. Scoring counts discs only.",
+  "anti": "All rules are the same, only the goal is reversed. Taking corners and edges usually means you will own many discs at the end, which is exactly what you do not want.",
+  "mini": "Thirty-six squares mean every move matters and endgames arrive quickly. Great for learning.",
+  "grand": "A hundred squares. Mobility and patience matter more than ever, and the corners are further away.",
+  "octagon": "Three squares are removed from every corner. The new corners are the squares next to the cut. Discs cannot be placed or flipped across the cut.",
+  "blackhole": "Two squares, placed point-symmetrically, are blocked. A line of discs is interrupted by a hole, so discs beside a hole can be safer than they look.",
+  "blitz": "Each player has two minutes for the whole game. Your clock only runs on your turn. The last ten seconds tick loudly."
+ },
+ "rules": {
+  "size": "Board size",
+  "opening": "Opening",
+  "shape": "Board shape",
+  "holes": "Black holes",
+  "misere": "Winner",
+  "scoring": "Scoring",
+  "clock": "Clock per player",
+  "first": "First move",
+  "opening_cross": "Crossed",
+  "opening_parallel": "Parallel",
+  "opening_free": "Free (1883)",
+  "opening_random": "Random",
+  "shape_square": "Square",
+  "shape_octagon": "Octagon",
+  "fewest": "Fewest discs",
+  "most": "Most discs",
+  "scoring_count": "Discs only",
+  "scoring_empties": "Empties to winner",
+  "noClock": "None",
+  "custom": "Custom rules"
+ },
+ "game": {
+  "passed": "{name} has no move and must pass.",
+  "noHints": "No hints left in this level.",
+  "timeout": "{name} ran out of time!",
+  "setup": "{name}: place a disc on a centre square",
+  "turnOf": "{name} to move",
+  "yourTurn": "Your move",
+  "thinking": "{name} is thinking…",
+  "demo": "DEMO",
+  "demoExit": "Press any key to play"
+ },
+ "pause": {
+  "title": "Paused",
+  "resume": "Resume",
+  "rules": "Rules of this variant",
+  "restart": "Restart",
+  "resign": "Resign this game",
+  "toMap": "Back to the map",
+  "quit": "Quit to title"
+ },
+ "result": {
+  "win": "Victory!",
+  "lose": "Defeated",
+  "draw": "A draw",
+  "winsName": "{name} wins!",
+  "misereNote": "Anti-Reversi: the fewest discs won.",
+  "levelScore": "Level score",
+  "totalScore": "Total score",
+  "rankUp": "Experience {rank} reached: {title}!",
+  "finale": "Claim the tower",
+  "next": "Next level",
+  "map": "Map",
+  "gameOver": "Game over",
+  "retry": "Try again",
+  "again": "Play again"
+ },
+ "top10": {
+  "all": "All",
+  "empty": "No scores yet. Be the first!",
+  "date": "Date",
+  "offline": "Server not reachable: showing scores saved on this device.",
+  "placed": "You placed #{rank} on the {diff} list!"
+ },
+ "settings": {
+  "general": "General",
+  "display": "Display",
+  "sound": "Sound",
+  "controls": "Controls",
+  "data": "Data",
+  "language": "Language",
+  "defaultDifficulty": "Default difficulty",
+  "banter": "Opponent banter",
+  "banterHint": "Speech bubbles and taunts",
+  "cinematics": "Film sequences",
+  "confirmTouch": "Tap twice to place",
+  "confirmTouchHint": "On touch screens, the first tap previews the move",
+  "demoIdle": "Demo after idle",
+  "view": "Board view",
+  "theme": "Colour theme",
+  "discSkin": "Discs",
+  "showMoves": "Show legal moves",
+  "showFlips": "Preview flips",
+  "showLastMove": "Mark the last move",
+  "showCoords": "Coordinates",
+  "animSpeed": "Animation speed",
+  "reducedMotion": "Reduced motion",
+  "reducedMotionHint": "Fewer particles and camera moves, faster animations",
+  "music": "Music volume",
+  "sfx": "Effects volume",
+  "mute": "Mute everything",
+  "pressKey": "Click, then press a key",
+  "controlsHint": "Each action can have two keys. Click a key, then press the new key.",
+  "resetKeys": "Restore default keys",
+  "gamepadHint": "Gamepad: D-pad or stick to move, A place, B menu/back, X hint, Y 2D/3D, LB undo, RB camera, Start pause, Select help.",
+  "resetSettings": "Reset all settings",
+  "resetProgress": "Erase XP and campaign",
+  "progressReset": "Progress erased.",
+  "pressAgain": "Press again to confirm.",
+  "storageNote": "Settings and progress are stored in this browser. The top 10 is stored on the game server."
+ },
+ "theme": {
+  "emerald": "Emerald",
+  "midnight": "Midnight",
+  "rosewood": "Rosewood",
+  "ocean": "Ocean",
+  "noir": "Noir",
+  "candy": "Candy",
+  "venue": "Venue"
+ },
+ "skin": {
+  "classic": "Classic",
+  "pearl": "Pearl & onyx",
+  "marble": "Marble",
+  "wood": "Ebony & maple",
+  "neon": "Neon",
+  "metal": "Gold & silver",
+  "gem": "Ruby & sapphire"
+ },
+ "action": {
+  "up": "Cursor up",
+  "down": "Cursor down",
+  "left": "Cursor left",
+  "right": "Cursor right",
+  "place": "Place disc / select",
+  "hint": "Hint",
+  "undo": "Undo",
+  "view": "Toggle 2D / 3D",
+  "camera": "Change 3D camera",
+  "pause": "Pause / back",
+  "help": "Help",
+  "mute": "Mute"
+ },
+ "rank": {
+  "1": "Novice",
+  "2": "Apprentice",
+  "3": "Flipper",
+  "4": "Tactician",
+  "5": "Strategist",
+  "6": "Corner Hunter",
+  "7": "Edge Master",
+  "8": "Grandmaster",
+  "9": "Legend",
+  "10": "Ruthless"
+ },
+ "help": {
+  "tab": {
+   "play": "How to play",
+   "variants": "Variants & rules",
+   "campaign": "Campaign & XP",
+   "controls": "Controls",
+   "strategy": "Strategy",
+   "about": "About"
+  },
+  "play": [
+   "Reversi (also known as Othello) is played by two players, black and white, on a board of squares. Each disc is black on one side and white on the other.",
+   "• On your turn, place one disc of your colour on an empty square so that at least one straight line (horizontal, vertical or diagonal) of your opponent's discs lies between the new disc and another disc of yours.",
+   "• Every opponent disc in such a line is flipped to your colour. One move can flip discs in several directions at once.",
+   "• If you have no legal move, you must pass. When neither player can move, the game ends.",
+   "• The player with the most discs wins (in Anti-Reversi, the fewest).",
+   "Legal moves are shown as small dots. Hover over a dot (or move the cursor onto it) to see which discs would flip. The last move is marked with a red dot.",
+   "Ruthless Reversi adds a cast of twenty rivals who talk, gloat, sulk and celebrate, eight venues from a cottage garden to a penthouse at the top of the Ruthless Tower, and a forty-level campaign."
+  ],
+  "variantsIntro": [
+   "Eight variants can be chosen in a quick match, and the campaign mixes them. Every rule can also be changed under Custom rules."
+  ],
+  "customRules": [
+   "• Board size: 6×6, 8×8, 10×10 or 12×12.",
+   "• Opening: crossed (standard Othello), parallel, free (the 1883 rule: the first four discs are placed on the centre squares) or random.",
+   "• Board shape: square or octagon (corners cut away).",
+   "• Black holes: 0, 1, 2 or 4 blocked squares, placed symmetrically.",
+   "• Winner: most discs, or fewest discs (misère).",
+   "• Scoring: count the discs only, or give the empty squares to the winner (tournament rule).",
+   "• Clock: none, or 1, 2, 5 or 10 minutes per player. Running out of time loses the game.",
+   "• First move: black or white."
+  ],
+  "campaign": [
+   "The campaign is a road of forty levels through eight venues: the Garden, the Café, the Living Room, the Game Room, the Bar, the Club, the Jazz Lounge and the Penthouse at the top of the Ruthless Tower.",
+   "• Each venue has five levels, each with its own rival, rule variant, mood and music.",
+   "• Levels 10, 20 and 30 are champion matches: Baron von Flip, the Duchess and Ironclad Ingrid. Level 40 is Madame Noir, the Ruthless Queen.",
+   "• You start with three chips. Losing a level costs one chip; beating a champion wins one back. With no chips left, the run is over and your score goes to the top 10.",
+   "• Rivals get stronger level by level. The difficulty you choose sets how strong: from Super easy to Insane.",
+   "• Winning a level earns score and XP. Bigger margins, corners and time left on the clock earn more. Harder difficulties multiply both (up to ×3 on Insane).",
+   "• XP raises your experience rank, from Novice through Strategist and Grandmaster up to Ruthless. XP is kept even after a campaign ends; quick matches also earn some.",
+   "• Hints and undo are limited in the campaign: undo only on Super easy, Easy and Normal."
+  ],
+  "controlsIntro": [
+   "Click or tap a square to place a disc. With the keyboard or a gamepad, move the cursor and press Place. All keys can be changed under Settings → Controls."
+  ],
+  "gamepad": [
+   "Gamepad: D-pad or left stick moves the cursor, A places, B opens the menu or goes back, X shows a hint, Y switches 2D/3D, LB undoes, RB changes the 3D camera, Start pauses, Select opens help."
+  ],
+  "touch": [
+   "Touch screens: tap a dot to play. Turn on “Tap twice to place” in the settings if you want to preview a move first."
+  ],
+  "arcade": [
+   "You are playing inside the arcade launcher. Hold Esc (or Select + Start on a gamepad) to go back to the arcade, or choose “Exit to arcade” in the menu."
+  ],
+  "strategy": [
+   "• Corners can never be flipped. Taking a corner is usually a big win.",
+   "• The squares diagonally next to an empty corner (X-squares) and next to it along the edge (C-squares) are dangerous: they often hand the corner to your opponent.",
+   "• Mobility beats material. Early on, having FEWER discs but more possible moves is often better. Try to leave your opponent with few, bad choices.",
+   "• Avoid frontier discs (discs next to empty squares): they give your opponent moves.",
+   "• Edges are strong only when they are stable. A lone disc on an edge can be a target.",
+   "• Parity: near the end, try to make the last move in each empty region.",
+   "• In Anti-Reversi everything flips: avoid corners and edges, and try to keep your discs inside and few."
+  ],
+  "about": [
+   "Ruthless Reversi is a free game (GPL-3.0). It is a single Go program that serves a browser client; all graphics, characters, scenes, music and sound effects are generated in code.",
+   "It runs on its own or inside the arcade launcher (github.com/rom/arcadelauncher). The 3D view uses three.js (MIT).",
+   "Reversi was invented in England in the 1880s; the modern Othello rules date from 1971. This game is not affiliated with any trademark owner."
+  ]
+ }
+}
