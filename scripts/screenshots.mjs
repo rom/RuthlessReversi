@@ -40,7 +40,10 @@ const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=sw
 const errors = [];
 async function page(viewport, o = {}) {
   const ctx = await browser.newContext({ viewport, deviceScaleFactor: o.dpr || 1 });
+  ctx.setDefaultTimeout(30000);
   const p = await ctx.newPage();
+  const close = p.close.bind(p);
+  p.close = () => close().then(() => ctx.close());
   p.on('pageerror', (e) => errors.push(e.message));
   await p.addInitScript((s) => {
     localStorage.setItem('rr.settings.v1', JSON.stringify(s.settings));
@@ -54,7 +57,7 @@ async function page(viewport, o = {}) {
   await sleep(o.wait ?? 1500);
   return p;
 }
-const shot = (p, name) => p.screenshot({ path: join(OUT, name + '.jpg'), type: 'jpeg', quality: 86 });
+const shot = (p, name) => (console.log('  ' + name), p.screenshot({ path: join(OUT, name + '.jpg'), type: 'jpeg', quality: 86 }));
 const app = (p, fn, arg) => p.evaluate(fn, arg);
 
 // plays n moves for the human side through the keyboard and lets the AI answer
@@ -107,7 +110,7 @@ try {
 
   // film sequences
   p = await page(W, { profile: campaignAt(10, false), settings: { cinematics: true } });
-  app(p, () => window.__rr.playLevel(10));
+  app(p, () => { window.__rr.playLevel(10); }).catch(() => {});
   await sleep(4500); await shot(p, 'cinematic-venue');
   await p.click('#cine'); await sleep(1200); await shot(p, 'cinematic-versus');
   await p.close();

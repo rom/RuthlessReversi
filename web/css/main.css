@@ -201,8 +201,9 @@ button { font: inherit; color: inherit; }
 .turn-dot.c2 { background: #fff; border: 2px solid var(--accent); }
 .status { position: absolute; left: 50%; bottom: max(calc(var(--u) * .8), env(safe-area-inset-bottom)); transform: translateX(-50%); background: rgba(0,0,0,.6); padding: calc(var(--u) * .3) calc(var(--u) * 1.1); border-radius: 99px; font-size: .9em; white-space: nowrap; backdrop-filter: blur(6px); }
 .status:empty { display: none; }
-.demo-banner { position: absolute; left: 50%; top: calc(var(--u) * 4.4); transform: translateX(-50%); background: rgba(0,0,0,.65); border: 1px solid var(--accent); border-radius: 99px; padding: .3em 1.2em; animation: blink 2s infinite; }
+.demo-banner { position: absolute; left: calc(var(--u) * 1.2); bottom: calc(var(--u) * 1.2); max-width: 40vw; background: rgba(0,0,0,.65); border: 1px solid var(--accent); border-radius: 99px; padding: .3em 1.2em; animation: blink 2s infinite; }
 body.demo #btn-menu, body.demo .hud-tools { display: none; }
+@media (orientation: portrait) { .demo-banner { left: 50%; transform: translateX(-50%); bottom: calc(var(--u) * 4.4); max-width: 90vw; white-space: nowrap; } }
 
 /* speech bubble */
 #bubble { position: absolute; max-width: min(60vw, calc(var(--u) * 22)); padding: calc(var(--u) * .7) calc(var(--u) * 1); background: #fffdf6; color: #1b1712; border-radius: calc(var(--u) * 1.2);

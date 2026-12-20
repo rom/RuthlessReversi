@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ruthless Reversi – venue backdrops (dev)</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #111; color: #eee; font: 13px system-ui, sans-serif; overflow: hidden; }
+  #stage { position: absolute; left: 0; top: 0; overflow: hidden; background: #000; }
+  #stage canvas, #stage .layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+  #board { position: absolute; border-radius: 6px; box-shadow: 0 10px 40px rgba(0,0,0,.6); }
+  #ui { position: fixed; right: 8px; top: 8px; z-index: 10; background: rgba(0,0,0,.65); padding: 8px; border-radius: 8px; max-width: 360px; }
+  #ui button { margin: 2px; padding: 4px 8px; background: #333; color: #eee; border: 1px solid #555; border-radius: 4px; cursor: pointer; }
+  #ui button.on { background: #b8892f; color: #000; }
+  #stats { font-family: monospace; margin-top: 4px; }
+  body.shot #ui { display: none; }
+  #thumbs { display: none; position: fixed; inset: 0; background: #181818; z-index: 20; padding: 16px; overflow: auto; }
+  #thumbs canvas { margin: 6px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg"></canvas>
+  <canvas id="char" class="layer"></canvas>
+  <canvas id="front"></canvas>
+  <canvas id="board"></canvas>
+</div>
+<div id="ui">
+  <div id="venues"></div>
+  <div id="variants"></div>
+  <div id="sizes"></div>
+  <div><button id="layoutBtn">layout: game</button><button id="hideBoard">board</button><button id="thumbBtn">thumbnails</button></div>
+  <div id="stats"></div>
+</div>
+<div id="thumbs"></div>
+<script type="module" src="./scenes.js"></script>
+</body>
+</html>
