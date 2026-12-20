@@ -1,0 +1,7 @@
+[Unit]
+Description=Reload the Ruthless Reversi TLS certificate
+After=reversi.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/systemctl reload reversi.service

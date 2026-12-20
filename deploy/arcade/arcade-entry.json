@@ -1,0 +1,142 @@
+{
+  "id": "ruthless-reversi",
+  "title": "Ruthless Reversi",
+  "tagline": "Flip them all. Show no mercy.",
+  "description": "Othello / Reversi with attitude: a 40-level campaign against twenty talking, gloating rivals in eight venues (garden, café, living room, game room, bar, gentlemen's club, jazz lounge and a penthouse), with champion matches at levels 10, 20 and 30 and Madame Noir, the Ruthless Queen, at level 40. Eight variants (Classic Othello, original 1883 Reversi, Anti-Reversi, Mini 6×6, Grand 10×10, Octagon, Black Holes, Blitz) plus custom rule sets, 2D and 3D boards, six difficulties from Super Easy to Insane, XP and experience ranks, film sequences, music for every level, English and Swedish.",
+  "genre": "Board game",
+  "released": "2026-12-20",
+  "color": "#1f7a4d",
+  "cover": "ruthless-reversi.jpg",
+  "players": "1-2",
+  "tags": [
+    "reversi",
+    "othello",
+    "8 variants",
+    "40 levels",
+    "20 rivals",
+    "2D/3D",
+    "6 difficulties",
+    "gamepad"
+  ],
+  "command": "reversi",
+  "args": [
+    "-listen",
+    "{address}",
+    "-port",
+    "{port}",
+    "-data-dir",
+    "{data}",
+    "-trusted-proxies",
+    "127.0.0.1/32,::1/128"
+  ],
+  "healthPath": "/healthz",
+  "nativeGamepad": true,
+  "highScores": {
+    "paths": [
+      "/api/scores?difficulty=all"
+    ],
+    "list": "entries",
+    "name": "name",
+    "score": "score",
+    "date": "date",
+    "detail": "difficulty",
+    "submitPath": "/api/scores"
+  },
+  "controls": [
+    {
+      "keys": "Mouse / touch",
+      "action": "Click or tap a highlighted square to place a disc"
+    },
+    {
+      "keys": "Arrows / WASD",
+      "action": "Move the cursor"
+    },
+    {
+      "keys": "Space / Enter",
+      "action": "Place a disc"
+    },
+    {
+      "keys": "H",
+      "action": "Hint"
+    },
+    {
+      "keys": "U",
+      "action": "Undo"
+    },
+    {
+      "keys": "V / C",
+      "action": "Toggle 2D / 3D, change the 3D camera"
+    },
+    {
+      "keys": "Esc",
+      "action": "Pause menu (hold to leave)"
+    }
+  ],
+  "keys": {
+    "up": "ArrowUp",
+    "down": "ArrowDown",
+    "left": "ArrowLeft",
+    "right": "ArrowRight",
+    "a": "Space",
+    "b": "Escape",
+    "x": "KeyH",
+    "y": "KeyV",
+    "start": "Enter",
+    "select": "KeyU"
+  },
+  "source": {
+    "repo": "https://github.com/rom/RuthlessReversi",
+    "build": "make build",
+    "install": [
+      "bin/reversi:reversi"
+    ]
+  },
+  "translations": {
+    "sv": {
+      "tagline": "Vänd dem alla. Visa ingen nåd.",
+      "description": "Othello / Reversi med attityd: en kampanj på 40 nivåer mot tjugo pratglada, skrytsamma rivaler på åtta platser (trädgård, kafé, vardagsrum, spelrum, bar, herrklubb, jazzlounge och en takvåning), med mästarmatcher på nivå 10, 20 och 30 och Madame Noir, den hänsynslösa drottningen, på nivå 40. Åtta varianter (klassisk Othello, ursprunglig Reversi från 1883, Anti-Reversi, Mini 6×6, Stor 10×10, Oktagon, Svarta hål, Blixt) plus egna regler, 2D- och 3D-bräden, sex svårighetsgrader från Superlätt till Galen, XP och erfarenhetsgrader, filmsekvenser, musik till varje nivå, svenska och engelska.",
+      "genre": "Brädspel",
+      "players": "1-2",
+      "tags": [
+        "reversi",
+        "othello",
+        "8 varianter",
+        "40 nivåer",
+        "20 rivaler",
+        "2D/3D",
+        "6 svårighetsgrader",
+        "handkontroll"
+      ],
+      "controls": [
+        {
+          "keys": "Mus / pek",
+          "action": "Klicka eller tryck på en markerad ruta för att lägga en bricka"
+        },
+        {
+          "keys": "Piltangenter / WASD",
+          "action": "Flytta markören"
+        },
+        {
+          "keys": "Mellanslag / Enter",
+          "action": "Lägg en bricka"
+        },
+        {
+          "keys": "H",
+          "action": "Tips"
+        },
+        {
+          "keys": "U",
+          "action": "Ångra"
+        },
+        {
+          "keys": "V / C",
+          "action": "Växla 2D / 3D, byt 3D-kamera"
+        },
+        {
+          "keys": "Esc",
+          "action": "Pausmeny (håll för att lämna)"
+        }
+      ]
+    }
+  }
+}

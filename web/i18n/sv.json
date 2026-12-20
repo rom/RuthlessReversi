@@ -1,0 +1,324 @@
+{
+ "title": {
+  "tagline": "Othello med attityd. Ingen nåd, inga oavgjorda du kan leva med."
+ },
+ "menu": {
+  "continue": "Fortsätt kampanjen",
+  "newCampaign": "Ny kampanj",
+  "quick": "Snabbmatch",
+  "hotseat": "Två spelare",
+  "demo": "Demo",
+  "top10": "Topp 10",
+  "settings": "Inställningar",
+  "help": "Hjälp",
+  "exitArcade": "Tillbaka till arkaden"
+ },
+ "ui": {
+  "level": "Nivå",
+  "experience": "Erfarenhet",
+  "back": "Tillbaka",
+  "muted": "Ljud av",
+  "unmuted": "Ljud på",
+  "no3d": "3D finns inte på den här enheten; visar 2D.",
+  "notInArcade": "Spelet körs inte i arkadstartaren.",
+  "namePh": "Ditt namn",
+  "defaultName": "Spelare",
+  "yourName": "Ditt namn",
+  "difficulty": "Svårighetsgrad",
+  "player": "Spelare",
+  "score": "Poäng",
+  "chips": "Marker",
+  "title": "Startskärmen",
+  "no": "Nej",
+  "yes": "Ja",
+  "variant": "Variant",
+  "players": "Spelare",
+  "player1": "Spelare 1",
+  "player2": "Spelare 2",
+  "opponent": "Motståndare",
+  "yourColor": "Din färg",
+  "black": "Svart",
+  "white": "Vit",
+  "random": "Slumpa",
+  "venue": "Plats",
+  "you": "Du",
+  "start": "Starta",
+  "loading": "Laddar …",
+  "name": "Namn",
+  "off": "Av",
+  "reset": "Återställ"
+ },
+ "difficulty": {
+  "super_easy": "Superlätt",
+  "easy": "Lätt",
+  "normal": "Normal",
+  "hard": "Svår",
+  "super_hard": "Supersvår",
+  "insane": "Galen"
+ },
+ "difficultyDesc": {
+  "super_easy": "Dina rivaler gör glada misstag. Fem tips och ångra per nivå.",
+  "easy": "Vänliga rivaler som tänker ett drag framåt.",
+  "normal": "En rättvis kamp som skärps nivå för nivå.",
+  "hard": "De läser flera drag framåt och älskar hörn. Två tips.",
+  "super_hard": "Turneringsstyrka. Ett tips, inget ångra.",
+  "insane": "Djup sökning och perfekta slutspel. Verkligt hänsynslöst. Poäng ×3."
+ },
+ "campaign": {
+  "overwrite": "En ny kampanj avslutar den som pågår.",
+  "start": "Börja",
+  "title": "Den hänsynslösa vägen",
+  "megaboss": "den hänsynslösa drottningen",
+  "champion": "mästarmatch",
+  "play": "Spela",
+  "retire": "Ge upp",
+  "retireConfirm": "Lämna kampanjen? Dina poäng skickas till topp 10 och omgången tar slut.",
+  "completed": "Du slog alla fyrtio rivaler, även Madame Noir själv. Tornet är ditt.",
+  "over": "Din omgång tog slut på nivå {level}.",
+  "championTitle": "Hänsynslös mästare!"
+ },
+ "variant": {
+  "classic": "Klassisk Othello",
+  "reversi": "Ursprunglig Reversi",
+  "anti": "Anti-Reversi",
+  "mini": "Mini 6×6",
+  "grand": "Stor 10×10",
+  "octagon": "Oktagon",
+  "blackhole": "Svarta hål",
+  "blitz": "Blixt"
+ },
+ "variantDesc": {
+  "classic": "Turneringsspelet: 8×8, korsad start, svart börjar, flest brickor vinner.",
+  "reversi": "Originalet från 1883: de fyra första brickorna läggs fritt på mittrutorna.",
+  "anti": "Misère: den med FÄRST brickor vinner. Hörnen är gift.",
+  "mini": "Ett snabbt och vasst parti på ett 6×6-bräde.",
+  "grand": "En lång strategisk strid på ett 10×10-bräde.",
+  "octagon": "Hörnen är avskurna: nya hörn uppstår och gamla instinkter sviker.",
+  "blackhole": "Två symmetriska svarta hål slukar rutor och bryter linjer.",
+  "blitz": "Klassiska regler, två minuter på varje spelares klocka. Tar tiden slut förlorar du."
+ },
+ "variantLong": {
+  "classic": "Svart och vit börjar med två brickor var, diagonalt i mitten. Tomma rutor går till vinnaren i slutet (turneringsregeln), så en vinst kan bli större än antalet brickor på brädet.",
+  "reversi": "Innan någon bricka vänds lägger spelarna i tur och ordning en bricka var på de fyra mittrutorna, så öppningen kan bli diagonal eller parallell. Sedan gäller vanliga regler. Bara brickorna räknas.",
+  "anti": "Alla regler är desamma, bara målet är omvänt. Den som tar hörn och kanter brukar få många brickor till slut, och det är precis vad du inte vill.",
+  "mini": "Trettiosex rutor gör att varje drag räknas och slutspelet kommer snabbt. Perfekt för att lära sig.",
+  "grand": "Hundra rutor. Rörlighet och tålamod betyder mer än någonsin, och hörnen ligger längre bort.",
+  "octagon": "Tre rutor tas bort i varje hörn. De nya hörnen är rutorna intill snittet. Brickor kan inte läggas eller vändas över snittet.",
+  "blackhole": "Två rutor, placerade punktsymmetriskt, är spärrade. En rad brickor bryts av ett hål, så brickor intill ett hål kan vara säkrare än de ser ut.",
+  "blitz": "Varje spelare har två minuter för hela partiet. Din klocka går bara på ditt drag. De sista tio sekunderna tickar högt."
+ },
+ "rules": {
+  "size": "Brädets storlek",
+  "opening": "Öppning",
+  "shape": "Brädets form",
+  "holes": "Svarta hål",
+  "misere": "Vinnare",
+  "scoring": "Poängräkning",
+  "clock": "Klocka per spelare",
+  "first": "Första drag",
+  "opening_cross": "Korsad",
+  "opening_parallel": "Parallell",
+  "opening_free": "Fri (1883)",
+  "opening_random": "Slumpad",
+  "shape_square": "Fyrkant",
+  "shape_octagon": "Oktagon",
+  "fewest": "Färst brickor",
+  "most": "Flest brickor",
+  "scoring_count": "Bara brickor",
+  "scoring_empties": "Tomma till vinnaren",
+  "noClock": "Ingen",
+  "custom": "Egna regler"
+ },
+ "game": {
+  "passed": "{name} har inget drag och måste passa.",
+  "noHints": "Inga tips kvar på den här nivån.",
+  "timeout": "{name} fick slut på tid!",
+  "setup": "{name}: lägg en bricka på en mittruta",
+  "turnOf": "{name} ska dra",
+  "yourTurn": "Ditt drag",
+  "thinking": "{name} funderar …",
+  "demo": "DEMO",
+  "demoExit": "Tryck på valfri tangent för att spela"
+ },
+ "pause": {
+  "title": "Paus",
+  "resume": "Fortsätt",
+  "rules": "Regler för varianten",
+  "restart": "Börja om",
+  "resign": "Ge upp partiet",
+  "toMap": "Tillbaka till kartan",
+  "quit": "Avsluta till start"
+ },
+ "result": {
+  "win": "Seger!",
+  "lose": "Besegrad",
+  "draw": "Oavgjort",
+  "winsName": "{name} vinner!",
+  "misereNote": "Anti-Reversi: färst brickor vann.",
+  "levelScore": "Nivåpoäng",
+  "totalScore": "Totalpoäng",
+  "rankUp": "Erfarenhet {rank} uppnådd: {title}!",
+  "finale": "Ta över tornet",
+  "next": "Nästa nivå",
+  "map": "Karta",
+  "gameOver": "Spelet slut",
+  "retry": "Försök igen",
+  "again": "Spela igen"
+ },
+ "top10": {
+  "all": "Alla",
+  "empty": "Inga poäng än. Bli först!",
+  "date": "Datum",
+  "offline": "Servern svarar inte: visar poäng sparade på den här enheten.",
+  "placed": "Du hamnade på plats {rank} på listan för {diff}!"
+ },
+ "settings": {
+  "general": "Allmänt",
+  "display": "Visning",
+  "sound": "Ljud",
+  "controls": "Kontroller",
+  "data": "Data",
+  "language": "Språk",
+  "defaultDifficulty": "Förvald svårighetsgrad",
+  "banter": "Motståndarnas snack",
+  "banterHint": "Pratbubblor och gliringar",
+  "cinematics": "Filmsekvenser",
+  "confirmTouch": "Tryck två gånger för att lägga",
+  "confirmTouchHint": "På pekskärm förhandsvisar första trycket draget",
+  "demoIdle": "Demo efter inaktivitet",
+  "view": "Brädvy",
+  "theme": "Färgtema",
+  "discSkin": "Brickor",
+  "showMoves": "Visa giltiga drag",
+  "showFlips": "Förhandsvisa vändningar",
+  "showLastMove": "Markera senaste draget",
+  "showCoords": "Koordinater",
+  "animSpeed": "Animationshastighet",
+  "reducedMotion": "Mindre rörelse",
+  "reducedMotionHint": "Färre partiklar och kamerarörelser, snabbare animationer",
+  "music": "Musikvolym",
+  "sfx": "Effektvolym",
+  "mute": "Stäng av allt ljud",
+  "pressKey": "Klicka och tryck sedan på en tangent",
+  "controlsHint": "Varje funktion kan ha två tangenter. Klicka på en tangent och tryck sedan på den nya.",
+  "resetKeys": "Återställ tangenterna",
+  "gamepadHint": "Handkontroll: styrkors eller spak flyttar, A lägger, B meny/tillbaka, X tips, Y 2D/3D, LB ångra, RB kamera, Start paus, Select hjälp.",
+  "resetSettings": "Återställ alla inställningar",
+  "resetProgress": "Radera XP och kampanj",
+  "progressReset": "Framstegen är raderade.",
+  "pressAgain": "Tryck igen för att bekräfta.",
+  "storageNote": "Inställningar och framsteg sparas i den här webbläsaren. Topp 10 sparas på spelservern."
+ },
+ "theme": {
+  "emerald": "Smaragd",
+  "midnight": "Midnatt",
+  "rosewood": "Rosenträ",
+  "ocean": "Hav",
+  "noir": "Noir",
+  "candy": "Godis",
+  "venue": "Platsens"
+ },
+ "skin": {
+  "classic": "Klassisk",
+  "pearl": "Pärla & onyx",
+  "marble": "Marmor",
+  "wood": "Ebenholts & lönn",
+  "neon": "Neon",
+  "metal": "Guld & silver",
+  "gem": "Rubin & safir"
+ },
+ "action": {
+  "up": "Markör upp",
+  "down": "Markör ned",
+  "left": "Markör vänster",
+  "right": "Markör höger",
+  "place": "Lägg bricka / välj",
+  "hint": "Tips",
+  "undo": "Ångra",
+  "view": "Växla 2D / 3D",
+  "camera": "Byt 3D-kamera",
+  "pause": "Paus / tillbaka",
+  "help": "Hjälp",
+  "mute": "Ljud av/på"
+ },
+ "rank": {
+  "1": "Nybörjare",
+  "2": "Lärling",
+  "3": "Vändare",
+  "4": "Taktiker",
+  "5": "Strateg",
+  "6": "Hörnjägare",
+  "7": "Kantmästare",
+  "8": "Stormästare",
+  "9": "Legend",
+  "10": "Hänsynslös"
+ },
+ "help": {
+  "tab": {
+   "play": "Så spelar du",
+   "variants": "Varianter & regler",
+   "campaign": "Kampanj & XP",
+   "controls": "Kontroller",
+   "strategy": "Strategi",
+   "about": "Om spelet"
+  },
+  "play": [
+   "Reversi (även kallat Othello) spelas av två spelare, svart och vit, på ett bräde med rutor. Varje bricka är svart på ena sidan och vit på den andra.",
+   "• På ditt drag lägger du en bricka i din färg på en tom ruta så att minst en rak linje (vågrät, lodrät eller diagonal) av motståndarens brickor hamnar mellan den nya brickan och en annan av dina brickor.",
+   "• Alla motståndarens brickor i en sådan linje vänds till din färg. Ett drag kan vända brickor i flera riktningar samtidigt.",
+   "• Har du inget giltigt drag måste du passa. När ingen av spelarna kan dra är partiet slut.",
+   "• Den som har flest brickor vinner (i Anti-Reversi den som har färst).",
+   "Giltiga drag visas som små prickar. Håll muspekaren över en prick (eller flytta markören dit) för att se vilka brickor som vänds. Senaste draget markeras med en röd prick.",
+   "Ruthless Reversi bjuder på tjugo rivaler som pratar, skryter, surar och firar, åtta platser från en stugträdgård till en takvåning högst upp i det hänsynslösa tornet, och en kampanj på fyrtio nivåer."
+  ],
+  "variantsIntro": [
+   "Åtta varianter kan väljas i en snabbmatch, och kampanjen blandar dem. Alla regler kan också ändras under Egna regler."
+  ],
+  "customRules": [
+   "• Brädets storlek: 6×6, 8×8, 10×10 eller 12×12.",
+   "• Öppning: korsad (vanlig Othello), parallell, fri (regeln från 1883: de fyra första brickorna läggs på mittrutorna) eller slumpad.",
+   "• Brädets form: fyrkant eller oktagon (avskurna hörn).",
+   "• Svarta hål: 0, 1, 2 eller 4 spärrade rutor, placerade symmetriskt.",
+   "• Vinnare: flest brickor, eller färst brickor (misère).",
+   "• Poängräkning: räkna bara brickorna, eller ge de tomma rutorna till vinnaren (turneringsregeln).",
+   "• Klocka: ingen, eller 1, 2, 5 eller 10 minuter per spelare. Den som får slut på tid förlorar.",
+   "• Första drag: svart eller vit."
+  ],
+  "campaign": [
+   "Kampanjen är en väg genom fyrtio nivåer på åtta platser: Trädgården, Kaféet, Vardagsrummet, Spelrummet, Baren, Klubben, Jazzloungen och Takvåningen högst upp i det hänsynslösa tornet.",
+   "• Varje plats har fem nivåer, var och en med egen rival, regelvariant, stämning och musik.",
+   "• Nivå 10, 20 och 30 är mästarmatcher: Baron von Flip, Hertiginnan och Järn-Ingrid. Nivå 40 är Madame Noir, den hänsynslösa drottningen.",
+   "• Du börjar med tre marker. En förlust kostar en marker; att slå en mästare ger en tillbaka. Utan marker är omgången slut och dina poäng går till topp 10.",
+   "• Rivalerna blir starkare för varje nivå. Svårighetsgraden du väljer avgör hur starka: från Superlätt till Galen.",
+   "• En vunnen nivå ger poäng och XP. Större marginal, hörn och tid kvar på klockan ger mer. Svårare nivåer multiplicerar båda (upp till ×3 på Galen).",
+   "• XP höjer din erfarenhetsgrad, från Nybörjare via Strateg och Stormästare upp till Hänsynslös. XP sparas även efter att kampanjen är slut; snabbmatcher ger också lite.",
+   "• Tips och ångra är begränsade i kampanjen: ångra finns bara på Superlätt, Lätt och Normal."
+  ],
+  "controlsIntro": [
+   "Klicka eller tryck på en ruta för att lägga en bricka. Med tangentbord eller handkontroll flyttar du markören och trycker på Lägg. Alla tangenter kan ändras under Inställningar → Kontroller."
+  ],
+  "gamepad": [
+   "Handkontroll: styrkorset eller vänster spak flyttar markören, A lägger, B öppnar menyn eller går tillbaka, X ger ett tips, Y växlar 2D/3D, LB ångrar, RB byter 3D-kamera, Start pausar, Select öppnar hjälpen."
+  ],
+  "touch": [
+   "Pekskärm: tryck på en prick för att spela. Slå på ”Tryck två gånger för att lägga” i inställningarna om du vill förhandsvisa ett drag först."
+  ],
+  "arcade": [
+   "Du spelar i arkadstartaren. Håll inne Esc (eller Select + Start på en handkontroll) för att gå tillbaka till arkaden, eller välj ”Tillbaka till arkaden” i menyn."
+  ],
+  "strategy": [
+   "• Hörn kan aldrig vändas. Att ta ett hörn är oftast en stor vinst.",
+   "• Rutorna diagonalt intill ett tomt hörn (X-rutor) och bredvid det längs kanten (C-rutor) är farliga: de ger ofta bort hörnet till motståndaren.",
+   "• Rörlighet slår material. Tidigt i partiet är det ofta bättre att ha FÄRRE brickor men fler möjliga drag. Försök lämna motståndaren med få och dåliga val.",
+   "• Undvik frontbrickor (brickor intill tomma rutor): de ger motståndaren drag.",
+   "• Kanter är bara starka när de är stabila. En ensam bricka på en kant kan bli ett mål.",
+   "• Paritet: mot slutet, försök göra det sista draget i varje tomt område.",
+   "• I Anti-Reversi vänds allt: undvik hörn och kanter och försök hålla dina brickor få och inne på brädet."
+  ],
+  "about": [
+   "Ruthless Reversi är ett fritt spel (GPL-3.0). Det är ett enda Go-program som levererar en webbklient; all grafik, alla figurer, miljöer, all musik och alla ljudeffekter skapas i kod.",
+   "Det kan köras fristående eller i arkadstartaren (github.com/rom/arcadelauncher). 3D-vyn använder three.js (MIT).",
+   "Reversi uppfanns i England på 1880-talet; de moderna Othello-reglerna kom 1971. Spelet har ingen koppling till någon varumärkesinnehavare."
+  ]
+ }
+}

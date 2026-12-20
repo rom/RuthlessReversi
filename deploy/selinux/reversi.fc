@@ -1,0 +1,8 @@
+/usr/local/bin/reversi                       --  gen_context(system_u:object_r:reversi_exec_t,s0)
+/etc/reversi(/.*)?                               gen_context(system_u:object_r:reversi_etc_t,s0)
+/etc/reversi/tls(/.*)?                           gen_context(system_u:object_r:reversi_cert_t,s0)
+/var/lib/reversi(/.*)?                           gen_context(system_u:object_r:reversi_var_lib_t,s0)
+/var/lib/private/reversi(/.*)?                   gen_context(system_u:object_r:reversi_var_lib_t,s0)
+/var/lib/reversi-acme(/.*)?                      gen_context(system_u:object_r:reversi_acme_t,s0)
+/usr/lib/systemd/system/reversi.*            --  gen_context(system_u:object_r:reversi_unit_file_t,s0)
+/etc/systemd/system/reversi.*                --  gen_context(system_u:object_r:reversi_unit_file_t,s0)
