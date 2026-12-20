@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ruthless Reversi — cinematics preview</title>
+<style>
+  html,body{margin:0;height:100%;background:#14101c;color:#eee;font:14px system-ui,sans-serif}
+  #bar{position:fixed;left:0;right:0;top:0;z-index:1;display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:#1d1828;border-bottom:1px solid #333;align-items:center}
+  button,select,input{background:#2c2540;color:#eee;border:1px solid #4a3f66;border-radius:6px;padding:5px 10px;font:inherit;cursor:pointer}
+  button:hover{background:#3a3155}
+  button.on{background:#7a5cff;border-color:#a08cff}
+  #stage{position:fixed;inset:0;z-index:10}
+  #stage:empty{display:none}
+  #log{position:fixed;left:8px;bottom:8px;color:#aaa;font-size:12px}
+  label{display:flex;gap:4px;align-items:center}
+</style>
+</head>
+<body>
+<div id="bar">
+  <span id="kinds"></span>
+  <span>|</span>
+  <button id="en" class="on">EN</button><button id="sv">SV</button>
+  <label>opponent <select id="opp"></select></label>
+  <label>venue <select id="venue"><option value="">(own)</option></select></label>
+  <label>level <input id="level" type="number" value="12" min="1" max="40" style="width:4em"></label>
+  <label><input id="rm" type="checkbox"> reduced motion</label>
+</div>
+<div id="log">pick a cinematic; click / Enter / Space / Esc skips</div>
+<div id="stage"></div>
+<script type="module" src="./cinematics.js"></script>
+</body>
+</html>
