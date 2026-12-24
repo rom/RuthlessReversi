@@ -132,7 +132,7 @@ menus, the arrow keys move between buttons and Enter selects. Every key can
 be changed under **Settings → Controls**.
 
 To switch between English and Swedish, press a flag in the top-right corner
-of the title screen, or pick one under **Settings → General**. The choice is
+of any menu, or pick one under **Settings → General**. The choice is
 saved and applies at once, including the help and the characters' lines.
 
 ## Settings

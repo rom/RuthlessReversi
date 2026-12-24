@@ -61,8 +61,8 @@ and Swedish. It runs standalone, or as a game inside
   itself after an idle period, and any key or tap stops it.
 - **Top 10** per difficulty, stored by the server, with a local fallback.
 - **Help** built in: rules, variants, campaign, controls and strategy.
-- **English and Swedish**: switch with the flags on the title screen or in
-  Settings, at any time.
+- **English and Swedish**: follows the browser, or pick a flag in the top
+  right corner or in Settings, at any time.
 - **Settings**: key bindings for every action, gamepad, colour themes, disc
   skins, animation speed, view, camera, volume, language and more.
 - **Responsive**: phones in portrait and landscape, tablets, desktops and 4K

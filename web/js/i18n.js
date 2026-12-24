@@ -25,6 +25,12 @@ export async function setLanguage(l) {
 
 export function getLanguage() { return lang; }
 
+/** The first of the browser's languages that the game has; else the server's default. */
+export function browserLanguage(fallback) {
+  const nav = (navigator.languages || [navigator.language || '']).map((l) => l.slice(0, 2).toLowerCase());
+  return nav.find((l) => LANGUAGES.includes(l)) || fallback || 'en';
+}
+
 function lookup(d, key) {
   let v = d;
   for (const part of key.split('.')) {

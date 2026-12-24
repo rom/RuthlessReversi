@@ -28,7 +28,7 @@ export const DISC_SKINS = ['classic', 'pearl', 'marble', 'wood', 'neon', 'metal'
 export const ANIM_SPEEDS = [0.5, 0.75, 1, 1.5, 2];
 
 const BASE = {
-  lang: 'en',
+  lang: '', // '' = follow the browser
   view: '3d',
   theme: 'emerald',
   discSkin: 'pearl',
@@ -56,13 +56,12 @@ const listeners = new Set();
 
 export function initSettings(serverCfg = {}) {
   const map = {
-    defaultLanguage: 'lang', defaultView: 'view', defaultTheme: 'theme', defaultDiscSkin: 'discSkin',
+    defaultView: 'view', defaultTheme: 'theme', defaultDiscSkin: 'discSkin',
     defaultDifficulty: 'difficulty', defaultVariant: 'variant', demoIdleSeconds: 'demoIdle',
   };
   for (const [k, v] of Object.entries(map)) if (serverCfg[k] !== undefined && serverCfg[k] !== '') settings[k] = serverCfg[k];
   if (serverCfg.musicVolume !== undefined) settings.musicVol = serverCfg.musicVolume / 100;
   if (serverCfg.sfxVolume !== undefined) settings.sfxVol = serverCfg.sfxVolume / 100;
-  if (!serverCfg.defaultLanguage && /^sv\b/i.test(navigator.language || '')) settings.lang = 'sv';
   if (!THEMES.includes(settings.theme)) settings.theme = 'emerald';
   if (!DISC_SKINS.includes(settings.discSkin)) settings.discSkin = 'pearl';
   try {
