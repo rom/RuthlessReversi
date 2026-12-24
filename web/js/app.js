@@ -3,7 +3,8 @@
 // campaign progress and the demo mode.
 
 import { t, pick, setLanguage, getLanguage, fmt, apply as applyI18n, LANGUAGES } from './i18n.js';
-import { languagePicker } from './ui/flags.js';
+import { languagePicker, LANGUAGE_NAMES } from './ui/flags.js';
+import { mountFlags, showFlags } from './ui/langflags.js';
 import {
   settings, setSetting, saveSettings, profile, saveProfile, resetProfile, resetSettings,
   ACTIONS, DEFAULT_KEYS, THEMES, DISC_SKINS, ANIM_SPEEDS, keyLabel,
@@ -32,6 +33,7 @@ export class App {
     this.match = null;
     this.screen = null; // name of the open screen
     this.screenStack = [];
+    this.redrawing = false; // building the open screen again in another language
     this.demo = false;
     this.idleTimer = 0;
     this.version = cfg.version || 'dev';
@@ -41,6 +43,8 @@ export class App {
   async start() {
     setClickSound(() => audio.sfx('click'));
     this.bindHud();
+    mountFlags(Object.fromEntries(LANGUAGES.map((l) => [l, LANGUAGE_NAMES[l]])), (l) => { audio.sfx('click'); this.changeLanguage(l); });
+    showFlags(true);
     onAction((a, info) => this.onAction(a, info));
     onAnyInput((e) => this.onAnyInput(e));
     this.bindBoardPointer();
@@ -56,14 +60,39 @@ export class App {
     $('btn-mute').textContent = settings.muted ? '🔇' : '🔊';
   }
 
+  /** Switches the language of the HUD and the open screen; screens below it follow when they show again. */
+  async changeLanguage(l) {
+    setSetting('lang', l);
+    await setLanguage(l);
+    if (this.match) this.buildHud();
+    this.redraw();
+  }
+
   // ---- generic screen handling ------------------------------------------------------
 
-  openScreen(name, el, { overlay = false, back = null } = {}) {
+  /** Builds the open screen again: its redraw calls openScreen, which then only swaps the element. */
+  redraw() {
+    if (!this.screen) return;
+    this.redrawing = true;
+    try { this.redrawFn(); } finally { this.redrawing = false; }
+    this.screenLang = getLanguage();
+  }
+
+  openScreen(name, el, { overlay = false, back = null, redraw } = {}) {
     const root = $('screen');
+    if (this.redrawing) {
+      root.replaceChildren(el);
+      applyI18n(root);
+      this.redrawFn = redraw;
+      (el.querySelector('[autofocus]') || focusables(el)[0])?.focus({ preventScroll: true });
+      return;
+    }
     if (!overlay) this.screenStack = [];
-    else if (this.screen) this.screenStack.push({ name: this.screen, el: root.firstElementChild, back: this.backFn });
+    else if (this.screen) this.screenStack.push({ name: this.screen, el: root.firstElementChild, back: this.backFn, redraw: this.redrawFn, lang: this.screenLang });
     this.screen = name;
     this.backFn = back;
+    this.redrawFn = redraw;
+    this.screenLang = getLanguage();
     root.replaceChildren(el);
     root.hidden = false;
     root.dataset.screen = name;
@@ -80,7 +109,9 @@ export class App {
     if (prev) {
       this.screen = prev.name;
       this.backFn = prev.back;
+      this.redrawFn = prev.redraw;
       root.replaceChildren(prev.el);
+      if (prev.lang !== getLanguage()) this.redraw();
       focusables(prev.el)[0]?.focus({ preventScroll: true });
     } else {
       this.screen = null;
@@ -259,11 +290,8 @@ export class App {
       h('nav.title-menu', items),
       h('div.title-foot',
         h('span.rankline', `${t(rankTitleKey(rank.rank))} · ${t('ui.experience')} ${rank.rank} · ${fmt.num(profile.xp)} XP`),
-        h('span.version', 'v' + this.version)),
-      languagePicker(LANGUAGES, getLanguage(), async (l) => {
-        setSetting('lang', l); await setLanguage(l); this.showTitle();
-      }, { label: t('settings.language'), cls: 'corner' }));
-    this.openScreen('title', el, { back: () => {} });
+        h('span.version', 'v' + this.version)));
+    this.openScreen('title', el, { back: () => {}, redraw: () => this.showTitle() });
     this.resetIdle();
   }
 
@@ -297,7 +325,10 @@ export class App {
     this.openScreen('newCampaign', this.panel(t('menu.newCampaign'), [
       h('label.field', h('span', t('ui.yourName')), name),
       h('h3', t('ui.difficulty')), diffs, warn,
-    ], { footer: [btn(t('ui.back'), () => this.showTitle()), btn(t('campaign.start'), go, 'primary')] }), { back: () => this.showTitle() });
+    ], { footer: [btn(t('ui.back'), () => this.showTitle()), btn(t('campaign.start'), go, 'primary')] }), {
+      back: () => this.showTitle(),
+      redraw: () => { setSetting('playerName', name.value.trim().slice(0, this.maxName)); setSetting('difficulty', diff); this.showNewCampaign(); },
+    });
   }
 
   showMap() {
@@ -356,13 +387,13 @@ export class App {
     this.openScreen('map', this.panel(t('campaign.title'), body, {
       wide: true, cls: 'map',
       footer: [btn(t('ui.title'), () => this.showTitle()), btn(t('campaign.retire'), () => this.confirmRetire())],
-    }), { back: () => this.showTitle() });
+    }), { back: () => this.showTitle(), redraw: () => this.showMap() });
   }
 
   confirmRetire() {
     this.openScreen('confirm', this.panel(t('campaign.retire'), [h('p', t('campaign.retireConfirm'))], {
       footer: [btn(t('ui.no'), () => this.closeScreen()), btn(t('ui.yes'), () => this.campaignOver(false), 'danger')],
-    }), { overlay: true });
+    }), { overlay: true, redraw: () => this.confirmRetire() });
   }
 
   async playLevel(level) {
@@ -443,6 +474,7 @@ export class App {
     }, 'wrap');
 
     let name2 = null;
+    const names = [t('ui.player1'), t('ui.player2')]; // the default names, which follow the language
     const body = [
       sec(t('ui.variant'), variantSeg, variantDesc, h('details.custom-rules', h('summary', t('rules.custom')), ruleBox)),
     ];
@@ -483,7 +515,15 @@ export class App {
     };
     this.openScreen('quick', this.panel(hotseat ? t('menu.hotseat') : t('menu.quick'), body, {
       wide: true, footer: [btn(t('ui.back'), () => this.showTitle()), btn(t('ui.start'), go, 'primary')],
-    }), { back: () => this.showTitle() });
+    }), {
+      back: () => this.showTitle(),
+      redraw: () => { // with the choices made so far
+        const p1 = $('p1')?.value, first = p1 === names[0];
+        this.lastQuick = { ...cfg, overrides: cfg.custom ? { ...opts } : null, ...(name2 && { name2: name2.value === names[1] ? '' : name2.value }) };
+        this.showQuick(hotseat);
+        if (hotseat && !first) $('p1').value = p1;
+      },
+    });
   }
 
   // ---- playing ---------------------------------------------------------------------------------
@@ -589,10 +629,10 @@ export class App {
   // ---- pause -----------------------------------------------------------------------------------
 
   showPause() {
-    if (!this.match || this.screen) return;
+    if (!this.match || (this.screen && !this.redrawing)) return;
     this.match.setPaused(true);
     this.stage.pause(true);
-    audio.sfx('open');
+    if (!this.redrawing) audio.sfx('open');
     const resume = () => { this.closeScreen(); this.match?.setPaused(false); this.stage.pause(false); };
     const m = this.match;
     const items = [
@@ -608,7 +648,7 @@ export class App {
       if (m.mode === 'campaign') this.showMap(); else this.showTitle();
     }));
     if (inArcade()) items.push(btn(t('menu.exitArcade'), () => this.leaveToArcade(), 'arcade'));
-    this.openScreen('pause', this.panel(t('pause.title'), h('nav.menu-list', items)), { back: resume });
+    this.openScreen('pause', this.panel(t('pause.title'), h('nav.menu-list', items)), { back: resume, redraw: () => this.showPause() });
   }
 
   // ---- end of a match ------------------------------------------------------------------------
@@ -680,7 +720,9 @@ export class App {
     this.showResult({ m, res, outcome, gainedScore, gainedXp, before, after, rankUp, human });
   }
 
-  showResult({ m, res, outcome, gainedScore, gainedXp, before, after, rankUp, human }) {
+  showResult(result) {
+    const { m, res, outcome, gainedScore, gainedXp, before, after, rankUp } = result;
+    const again = this.redrawing; // no count-up or sounds a second time
     const cfg = this.matchCfg;
     const c = profile.campaign;
     let head;
@@ -727,9 +769,9 @@ export class App {
       footer.push(btn(t('result.again'), () => { this.closeAll(); this.startMatch(this.matchCfg); }, 'primary'));
       footer.push(btn(t('ui.title'), () => this.showTitle()));
     }
-    this.openScreen('result', this.panel(head, rows, { cls: 'result ' + outcome, footer }), { back: () => footer[0].click() });
+    this.openScreen('result', this.panel(head, rows, { cls: 'result ' + outcome, footer }), { back: () => footer[0].click(), redraw: () => this.showResult(result) });
     // count-up animation and XP bar fill
-    const dur = 1100;
+    const dur = again ? 1 : 1100;
     const t0 = performance.now();
     const tick = (now) => {
       const p = Math.min(1, (now - t0) / dur);
@@ -739,7 +781,7 @@ export class App {
       if (p < 1) { if (Math.random() < 0.3) audio.sfx('xpTick'); requestAnimationFrame(tick); }
       else {
         bar.style.width = Math.round(after.progress * 100) + '%';
-        if (rankUp) audio.sfx('levelUp');
+        if (rankUp && !again) audio.sfx('levelUp');
       }
     };
     if (gainedXp || gainedScore) requestAnimationFrame(tick);
@@ -768,15 +810,16 @@ export class App {
     this.endMatch();
     let res = null;
     if (c.score > 0) res = await submitScore(entry);
-    const body = [
+    const body = () => [
       h('p.big-score', fmt.num(c.score)),
       h('p', completed ? t('campaign.completed') : t('campaign.over', { level })),
       res?.accepted && res.rank ? h('p.rankup', t('top10.placed', { rank: res.rank, diff: t('difficulty.' + c.difficulty) })) : null,
     ];
     if (!completed) audio.playMusic('defeat');
-    this.openScreen('over', this.panel(completed ? t('campaign.championTitle') : t('result.gameOver'), body, {
+    const show = () => this.openScreen('over', this.panel(completed ? t('campaign.championTitle') : t('result.gameOver'), body(), {
       footer: [btn(t('menu.top10'), () => this.showTop10(c.difficulty)), btn(t('ui.title'), () => this.showTitle(), 'primary')],
-    }), { back: () => this.showTitle() });
+    }), { back: () => this.showTitle(), redraw: show });
+    show();
   }
 
   // ---- cinematics -------------------------------------------------------------------------------
@@ -848,6 +891,7 @@ export class App {
     const list = h('div.top10-list', h('p.loading', t('ui.loading')));
     const tabs = segmented([{ value: 'all', label: t('top10.all') }, ...DIFFICULTIES.map((d) => ({ value: d, label: t('difficulty.' + d) }))], diff, (v) => load(v), 'wrap');
     const load = async (d) => {
+      diff = d;
       list.replaceChildren(h('p.loading', t('ui.loading')));
       const { entries, online } = await getScores(d);
       if (!entries.length) { list.replaceChildren(h('p.empty', t('top10.empty'))); return; }
@@ -861,7 +905,7 @@ export class App {
     };
     const fromTitle = !this.match;
     this.openScreen('top10', this.panel(t('menu.top10'), [tabs, list], { wide: true }), {
-      overlay: !fromTitle, back: fromTitle ? () => this.showTitle() : null,
+      overlay: !fromTitle, back: fromTitle ? () => this.showTitle() : null, redraw: () => this.showTop10(diff),
     });
     load(diff);
   }
@@ -891,7 +935,7 @@ export class App {
     render();
     const back = fromTitle ? () => this.showTitle() : null;
     panel = this.panel(t('menu.settings'), [tabsEl, content], { wide: true });
-    this.openScreen('settings', panel, { overlay: overlay || !fromTitle, back });
+    this.openScreen('settings', panel, { overlay: overlay || !fromTitle, back, redraw: render });
   }
 
   settingsTab(tab, row, rerender) {
@@ -899,9 +943,7 @@ export class App {
     if (tab === 'general') {
       const name = h('input.text', { type: 'text', maxlength: this.maxName, value: settings.playerName, placeholder: t('ui.namePh'), on: { change: (e) => setSetting('playerName', e.target.value.trim().slice(0, this.maxName)) } });
       return [
-        row(t('settings.language'), languagePicker(LANGUAGES, settings.lang, async (l) => {
-          setSetting('lang', l); await setLanguage(l); rerender(); this.updateHud(); if (this.match) this.buildHud();
-        }, { names: true, label: t('settings.language') })),
+        row(t('settings.language'), languagePicker(LANGUAGES, getLanguage(), (l) => this.changeLanguage(l), { names: true, label: t('settings.language') })),
         row(t('ui.yourName'), name),
         row(t('settings.defaultDifficulty'), segmented(DIFFICULTIES.map((d) => ({ value: d, label: t('difficulty.' + d) })), settings.difficulty, set('difficulty'), 'wrap')),
         row(t('settings.banter'), toggle(settings.banter, set('banter')), t('settings.banterHint')),
@@ -980,7 +1022,7 @@ export class App {
     }
     // data
     return [
-      row(t('settings.resetSettings'), btn(t('ui.reset'), () => { resetSettings(); this.afterSetting('all'); setLanguage(settings.lang); rerender(); }, 'danger')),
+      row(t('settings.resetSettings'), btn(t('ui.reset'), () => { resetSettings(); this.afterSetting('all'); rerender(); }, 'danger')),
       row(t('settings.resetProgress'), btn(t('ui.reset'), () => {
         if (this.confirmReset) { resetProfile(); this.toast(t('settings.progressReset')); this.confirmReset = false; rerender(); }
         else { this.confirmReset = true; this.toast(t('settings.pressAgain'), 'warn'); setTimeout(() => { this.confirmReset = false; }, 3000); }
@@ -1011,6 +1053,11 @@ export class App {
     };
     this.openScreen('help', this.panel(t('menu.help'), el, { wide: true }), {
       overlay: !fromTitle && !!this.screen, back: fromTitle ? () => this.showTitle() : resumeIfNeeded,
+      redraw: () => {
+        const tab = [...el[0].children].findIndex((b) => b.classList.contains('on'));
+        this.showHelp(topic);
+        $('screen').querySelector('.set-tabs').children[tab].click();
+      },
     });
   }
 }

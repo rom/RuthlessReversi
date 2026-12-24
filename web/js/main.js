@@ -3,7 +3,7 @@
 
 import { getConfig } from './api.js';
 import { initSettings, settings, loadProfile } from './settings.js';
-import { setLanguage } from './i18n.js';
+import { setLanguage, browserLanguage } from './i18n.js';
 import { initInput } from './input.js';
 import { setArcadeMode, inArcade } from './arcade.js';
 import { loadArt } from './stage.js';
@@ -21,7 +21,7 @@ async function boot() {
   initSettings(cfg);
   loadProfile();
   progress(0.3);
-  await setLanguage(settings.lang);
+  await setLanguage(settings.lang || browserLanguage(cfg.defaultLanguage));
   progress(0.5);
   await loadArt();
   progress(0.85);
